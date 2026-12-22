@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Karácsonyi levél</title>
+  <style>
+    :root {
+      --bg-top: #7bb4d8;
+      --bg-bottom: #cfe7f5;
+      --paper: #fffdf7;
+      --ink: #2c353d;
+      --accent: #c83e4d;
+      --pine: #2f6f5e;
+      --line: #e5decb;
+      --margin-line: rgba(200, 62, 77, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      align-items: safe center;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(255, 255, 255, 0.45), transparent 36%),
+        radial-gradient(circle at 85% 22%, rgba(255, 255, 255, 0.35), transparent 40%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 75%, #eef7fc 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      left: -10%;
+      right: -10%;
+      bottom: -55px;
+      height: 150px;
+      background:
+        radial-gradient(ellipse 60% 90% at 25% 100%, #ffffff 65%, transparent 66%),
+        radial-gradient(ellipse 70% 100% at 78% 100%, #f5fbff 65%, transparent 66%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .snow-layer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -30px;
+      color: #ffffff;
+      text-shadow: 0 2px 6px rgba(48, 86, 112, 0.45);
+      user-select: none;
+      will-change: transform;
+      animation-name: fall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-20px) translateX(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(50vh) translateX(20px) rotate(180deg);
+      }
+      100% {
+        transform: translateY(110vh) translateX(-15px) rotate(360deg);
+      }
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      background: var(--paper);
+      padding: 26px 20px;
+      border-radius: 22px;
+      border: 2px dashed #d8cbb2;
+      box-shadow:
+        0 18px 40px rgba(48, 86, 112, 0.22),
+        inset 0 0 0 6px var(--paper);
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      animation: popIn 0.45s ease-out;
+    }
+
+    h1 {
+      color: var(--accent);
+      margin: 0 0 10px;
+      font-size: 24px;
+      overflow-wrap: anywhere;
+    }
+
+    .lead {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 24px;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: 700;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    .btn-yes {
+      background: var(--pine);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(47, 111, 94, 0.28);
+    }
+
+    .btn-no {
+      background: #e9eef2;
+      color: #4a5560;
+    }
+
+    #letter {
+      display: none;
+      text-align: left;
+    }
+
+    #letter .header-center {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .letter-paper {
+      position: relative;
+      padding: 14px 14px 16px 28px;
+      border-radius: 14px;
+      background:
+        linear-gradient(90deg, transparent 20px, var(--margin-line) 20px, var(--margin-line) 22px, transparent 22px),
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 31px,
+          var(--line) 31px,
+          var(--line) 32px
+        ),
+        var(--paper);
+      background-position: 0 0, 0 14px, 0 0;
+      border: 1px solid #eadfc9;
+    }
+
+    .note {
+      font-size: 15.5px;
+      line-height: 32px;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .signature {
+      text-align: right;
+      font-weight: 700;
+      margin-top: 12px;
+      line-height: 1.5;
+      color: var(--accent);
+      overflow-wrap: anywhere;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+
+  <div class="card" id="questionBox">
+    <h1>Jöhet az ajándék? ❄️</h1>
+    <p class="lead">Kattints, ha készen állsz a meglepetésre.</p>
+    <div class="buttons">
+      <button class="btn-yes" onclick="showLetter()">Igen</button>
+      <button class="btn-no" onclick="closePage()">Nem</button>
+    </div>
+  </div>
+
+  <div class="card" id="letter">
+    <div class="header-center">
+      <h1>Drága Szerelmem! 🎄</h1>
+    </div>
+
+    <div class="letter-paper">
+      <p class="note">Ezzel a kis meglepetéssel szeretnék boldog karácsonyt kívánni, remélem, csalódás nem ért az ajándékok terén.
+
+Őszintén szólva egy levelet akartam írni, viszont annyi mindent kellett csinálnunk, és lehet, lett volna időm rá, de nem jött össze, elfelejtettem. Mikor eszembe jutott, addigra nem volt az a kis idő, mikor el tudtam vonulni egy lappal és írni egy kis levelet. Eszembe jutott ez az alternatíva, gondoltam, csinálok egy kis oldalt neked.
+
+Nagyon köszönöm neked ezt az évet, a sok-sok támogatást, amit kaptam tőled, segítséget, és hogy mellettem voltál, bármi volt. Ez rengeteget jelent nekem, még ha nem is mutatom ki. Sok új élménnyel gazdagodtunk, és remélem, minimum ennyivel fogunk még a jövő évben is. Mindketten sok újat tapasztaltunk, mind jót és rosszat is, amiket remélem, magunkkal viszünk közös életünk végéig. 5 év és 1 napja vagyunk együtt, és belegondolva, hogy mennyire fiatalok vagyunk, még naaaagyon-nagyon sok minden áll előttünk, ami izgalommal tölt el, másrészt félelmetes, annyi mindenen vagyunk túl, és még annyit „nem éltünk”. Kíváncsian várom, mit hoz a jövő.
+
+Remélem, tetszik egy kicsit ez a fajta levél is, és nem csak a hagyományos. Ha már nem jött ki úgy, akkor akartam valami újat. Nagyon-nagyon szeretlek, és ne felejtsd el, hogy számíthatsz rám, itt leszek neked mindig, ahogyan te nekem.</p>
+      <div class="signature">Szeretettel: Tu Amor ❤️<br>2026.12.24.</div>
+    </div>
+  </div>
+
+  <script>
+    function showLetter() {
+      document.getElementById('questionBox').style.display = 'none';
+      document.getElementById('letter').style.display = 'block';
+    }
+
+    function closePage() {
+      window.close();
+      window.location.href = "about:blank";
+    }
+
+    (function createSnow() {
+      const snowLayer = document.getElementById('snowLayer');
+      const flakeCount = 35;
+
+      for (let i = 0; i < flakeCount; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'snowflake';
+        flake.textContent = i % 2 === 0 ? '❄' : '•';
+        flake.style.left = (Math.random() * 100) + '%';
+        flake.style.fontSize = (14 + Math.random() * 16) + 'px';
+        flake.style.opacity = (0.7 + Math.random() * 0.3).toFixed(2);
+        const duration = 6 + Math.random() * 7;
+        flake.style.animationDuration = duration + 's';
+        flake.style.animationDelay = (-Math.random() * duration) + 's';
+        snowLayer.appendChild(flake);
+      }
+    })();
+  </script>
+
+</body>
+</html>
